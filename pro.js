@@ -134,3 +134,18 @@ function isArnagram(s1, s2){
     return true;
 }
 // console.log(isArnagram("silent", "silent"))
+
+// memo and currying : 
+
+function memo(fn){
+    let cach ={};
+    
+    return function(x){
+        if(cach[x]) return cach[x];
+        return cach[x] = fn(x)
+    }
+};
+
+// let squar = memo(n=> n*n);
+// console.log('cal-->',squar(4))
+// console.log('cach-->',squar(4))
